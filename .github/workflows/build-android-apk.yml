@@ -1,0 +1,49 @@
+name: Build NyayaPath Android Debug APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PWA files
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Wrap PWA with Capacitor Android
+        run: |
+          mkdir -p www
+          cp index.html styles.css app.js manifest.json sw.js www/
+          cp -r icons data www/
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "NyayaPath Judiciary" "in.nyayapath.judiciary" --web-dir www
+          npx cap add android
+          cp icons/icon-512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png || true
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NyayaPath-Judiciary-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
