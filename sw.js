@@ -1,4 +1,4 @@
-const CACHE_NAME = "nyayapath-v1";
+const CACHE_NAME = "nyayapath-v2-apple";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -8,7 +8,11 @@ const STATIC_ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./data/questions.js",
-  "./data/aids.js"
+  "./data/aids.js",
+  "./media/visuals/visual_01_cpc_jurisdiction_res_judicata.jpg",
+  "./media/visuals/visual_02_bnss_fir_remand_bail.jpg",
+  "./media/visuals/visual_03_bns_homicide_exceptions.jpg",
+  "./media/visuals/visual_04_bsa_confession_dying_digital.jpg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -33,15 +37,16 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  // Never intercept cross-origin API calls (e.g., GitHub Gist sync)
+  // Never intercept cross-origin sync calls (GitHub Gist / Supabase) or byte-range video seeks
   if (url.origin !== self.location.origin) return;
+  if (req.headers.has("range")) return;
 
-  // Network-first for live coach-feed.js and /api/ endpoints
-  if (url.pathname.endsWith("coach-feed.js") || url.pathname.includes("/api/")) {
+  // Network-first for live coach-feed.js
+  if (url.pathname.endsWith("coach-feed.js")) {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.ok && url.pathname.endsWith("coach-feed.js")) {
+          if (res && res.ok) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           }
@@ -52,12 +57,12 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cache-first for offline-ready app shell & MCQ bundles
+  // Cache-first for offline-ready shell, visual boards & MCQ bundles
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
       return fetch(req).then((res) => {
-        if (res && res.ok) {
+        if (res && res.ok && !url.pathname.endsWith(".mp4")) {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
         }

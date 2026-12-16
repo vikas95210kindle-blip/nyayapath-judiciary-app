@@ -1,4 +1,4 @@
-name: Build NyayaPath Android Debug APK
+name: Build NyayaPath Judiciary Standalone APK (v2)
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ jobs:
   build-android:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout PWA files
+      - name: Checkout NyayaPath App
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -24,26 +24,46 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Wrap PWA with Capacitor Android
+      - name: Bundle NyayaPath 2.0 Offline Assets with Capacitor Android
         run: |
           mkdir -p www
           cp index.html styles.css app.js manifest.json sw.js www/
-          cp -r icons data www/
+          cp -r icons data media www/
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "NyayaPath Judiciary" "in.nyayapath.judiciary" --web-dir www
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "in.nyayapath.judiciary",
+            "appName": "NyayaPath Judiciary",
+            "webDir": "www",
+            "android": {
+              "backgroundColor": "#0e0e10",
+              "allowMixedContent": false
+            }
+          }
+          EOF
           npx cap add android
-          cp icons/icon-512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png || true
+          # Copy sleek Obsidian+Sand launcher icon across densities
+          for d in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+            mkdir -p android/app/src/main/res/$d
+            cp icons/icon-512.png android/app/src/main/res/$d/ic_launcher.png
+            cp icons/icon-512.png android/app/src/main/res/$d/ic_launcher_round.png
+            cp icons/icon-512.png android/app/src/main/res/$d/ic_launcher_foreground.png
+          done
+          # Enable smooth tablet & split-screen scaling for OnePlus Pad / Pad 2
+          sed -i 's/<application/<application android:resizeableActivity="true"/' android/app/src/main/AndroidManifest.xml || true
           npx cap sync android
 
-      - name: Build Debug APK
+      - name: Build Standalone Installable APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../NyayaPath-Judiciary-v2.apk
+          ls -lh ../NyayaPath-Judiciary-v2.apk
 
-      - name: Upload APK Artifact
+      - name: Upload Standalone APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NyayaPath-Judiciary-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: NyayaPath-Judiciary-v2-APK
+          path: NyayaPath-Judiciary-v2.apk

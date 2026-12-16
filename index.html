@@ -1,71 +1,157 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="charcoal" data-font="md">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0e0e10" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>NyayaPath — Jharkhand Judiciary Coach</title>
+  <title>NyayaPath — Jharkhand Judiciary</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="icon" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="brand">
-        <img src="icons/icon-192.png" alt="NyayaPath" class="brand-icon" />
+  <div class="shell">
+    <!-- Adaptive Desktop / Tablet Sidebar (OnePlus Pad & Mac Mini M1) -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v17" />
+            <path d="M5 7h14" />
+            <path d="M7 20h10" />
+            <path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7Z" />
+            <path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7Z" />
+          </svg>
+        </div>
         <div>
           <div class="brand-title">NyayaPath</div>
-          <div class="brand-sub">Jharkhand Judiciary · Zero-Quant Coach</div>
+          <div class="brand-sub">Jharkhand Civil Judge</div>
         </div>
       </div>
-      <div class="top-actions">
-        <span class="pill" id="top-streak" title="Daily study streak">0d</span>
-        <span class="pill pill-accent" id="top-accuracy" title="Practice accuracy">0%</span>
-        <button class="icon-btn" id="btn-sync-quick" title="Sync status & WhatsApp share">Sync</button>
-        <button class="icon-btn" id="btn-theme" title="Toggle Dark / Daylight Theme">Sun</button>
-        <button class="icon-btn hidden" id="btn-install" title="Install on Android">Install</button>
+
+      <nav class="side-nav" id="sideNav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="sync-pill" id="sideSyncPill" title="Cloud Sync Status">
+          <span class="dot" id="sideSyncDot"></span>
+          <span id="sideSyncLabel">Local Mode</span>
+        </div>
+        <div class="side-meta-row">
+          <span id="sideStreak">0d streak</span>
+          <span>·</span>
+          <span id="sideCount">0 / 400</span>
+        </div>
+        <button class="ghost-btn full" id="sideReaderBtn" type="button">
+          <span>Aa</span> Reading &amp; Theme
+        </button>
       </div>
-    </header>
+    </aside>
 
-    <main id="main-view" class="main-view">
-      <!-- Dynamic view rendered by app.js -->
-    </main>
+    <!-- Main Column -->
+    <div class="main-col">
+      <!-- Mobile Frosted Header (Samsung S23) -->
+      <header class="mobile-header">
+        <div class="brand-lockup compact">
+          <div class="brand-mark sm" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v17" /><path d="M5 7h14" /><path d="M7 20h10" />
+              <path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7Z" />
+              <path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7Z" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">NyayaPath</div>
+            <div class="brand-sub" id="mobileSub">Jharkhand Judiciary</div>
+          </div>
+        </div>
 
-    <nav class="bottom-nav" aria-label="Primary Navigation">
-      <button class="nav-btn active" data-tab="practice">
-        <span class="nav-ico">&#9878;</span>
-        <span class="nav-lbl">Practice</span>
-      </button>
-      <button class="nav-btn" data-tab="mocks">
-        <span class="nav-ico">&#9201;</span>
-        <span class="nav-lbl">Mocks</span>
-      </button>
-      <button class="nav-btn" data-tab="aids">
-        <span class="nav-ico">&#128214;</span>
-        <span class="nav-lbl">Aids</span>
-      </button>
-      <button class="nav-btn" data-tab="radar">
-        <span class="nav-ico">&#128225;</span>
-        <span class="nav-lbl">Radar</span>
-      </button>
-      <button class="nav-btn" data-tab="coach">
-        <span class="nav-ico">&#127891;</span>
-        <span class="nav-lbl">Coach</span>
-      </button>
-    </nav>
+        <div class="header-actions">
+          <button class="sync-chip" id="topSyncChip" type="button" title="Cloud Sync">
+            <span class="dot" id="topSyncDot"></span>
+            <span id="topSyncText">Sync</span>
+          </button>
+          <button class="icon-pill" id="topReaderBtn" type="button" aria-label="Reading settings">Aa</button>
+        </div>
+      </header>
+
+      <!-- Active View Container -->
+      <main id="appMain" class="app-main" role="main"></main>
+
+      <!-- Subtle Keyboard Shortcuts Hint on Desktop (Mac Mini M1) -->
+      <footer class="desktop-hints" id="desktopHints">
+        <span><kbd>1</kbd>–<kbd>4</kbd> Answer</span>
+        <span><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
+        <span><kbd>E</kbd> 50-50 Hint</span>
+        <span><kbd>B</kbd> Bookmark</span>
+        <span class="hint-sep">·</span>
+        <span>JPSC Prelims: Zero Negative Marking</span>
+      </footer>
+    </div>
   </div>
 
-  <!-- Modal for Asking Coach Doubt / Confirmations -->
-  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-card" id="modal-card"></div>
+  <!-- Mobile Frosted Bottom Tab Bar (Samsung S23) -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Bottom Navigation"></nav>
+
+  <!-- Apple Books Reading & Theme Popover Sheet -->
+  <div class="sheet-backdrop" id="readerBackdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Reading appearance">
+      <div class="sheet-head">
+        <h3>Reading Appearance</h3>
+        <button class="icon-close" id="closeReaderBtn" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="sheet-section">
+        <div class="sheet-label">Surface Theme (Low-Glare)</div>
+        <div class="theme-grid" id="themePicker">
+          <button type="button" class="theme-card" data-theme-pick="charcoal">
+            <span class="swatch swatch-charcoal"></span>
+            <span>Charcoal</span>
+          </button>
+          <button type="button" class="theme-card" data-theme-pick="paper">
+            <span class="swatch swatch-paper"></span>
+            <span>Warm Paper</span>
+          </button>
+          <button type="button" class="theme-card" data-theme-pick="light">
+            <span class="swatch swatch-light"></span>
+            <span>Alabaster</span>
+          </button>
+        </div>
+      </div>
+      <div class="sheet-section">
+        <div class="sheet-label">Text Size</div>
+        <div class="seg-control" id="fontPicker">
+          <button type="button" data-font-pick="sm">Compact</button>
+          <button type="button" data-font-pick="md">Default</button>
+          <button type="button" data-font-pick="lg">Large</button>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        Designed for calm, eye-strain-free study on Samsung S23, OnePlus Pad &amp; Mac Mini M1.
+      </div>
+    </div>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <!-- Full-Screen Visual Concept Board Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox-bar">
+      <div class="lightbox-title" id="lightboxTitle">Visual Map</div>
+      <div class="lightbox-actions">
+        <button type="button" class="pill-btn subtle" id="lightboxPracticeBtn">Practice Act</button>
+        <button type="button" class="icon-close" id="closeLightboxBtn" aria-label="Close">×</button>
+      </div>
+    </div>
+    <div class="lightbox-body" id="lightboxBody">
+      <img id="lightboxImg" src="" alt="Visual Concept Board" />
+    </div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
 
+  <!-- Quiet Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Offline Data Bundles -->
   <script src="data/questions.js"></script>
   <script src="data/aids.js"></script>
   <script src="data/coach-feed.js"></script>

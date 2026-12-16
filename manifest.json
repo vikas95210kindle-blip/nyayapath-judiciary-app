@@ -1,13 +1,13 @@
 {
-  "name": "NyayaPath — Jharkhand Judiciary Coach",
+  "name": "NyayaPath — Jharkhand Judiciary",
   "short_name": "NyayaPath",
-  "description": "Zero-coaching self-study, 350 MCQs with instant explanations, JPSC Mock Tests, BNS/BNSS/BSA bridge, and Sem VI law assistant.",
+  "description": "Dedicated Jharkhand Civil Judge (Junior Division) self-study studio: 500 section-wise public-domain MCQs, visual concept boards, narrated video masterclasses, timed JPSC mocks, and cross-device cloud sync.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0b1120",
-  "theme_color": "#0f172a",
+  "orientation": "any",
+  "background_color": "#0e0e10",
+  "theme_color": "#0e0e10",
   "categories": ["education", "books"],
   "icons": [
     {
