@@ -1,13 +1,13 @@
-// Auto-generated sanitized Judiciary feed by build_app_bundle.mjs
+// Auto-generated sanitized Judiciary feed by monitor.mjs
 window.NYAYA_COACH_FEED = {
-  "generatedAt": "2026-12-16T03:55:59.695Z",
+  "generatedAt": "2026-12-17T03:43:08.962Z",
   "scope": "Jharkhand Civil Judge (Junior Division) Only",
   "coachNote": {
     "coachName": "Vikas + AI Judiciary Mentor (Kolkata)",
-    "updatedAt": "2026-12-16T03:51:16.782Z",
-    "focusDeck": "bnss_crpc",
-    "headline": "NyayaPath 2.0 Live: Watch Lesson 01 (BNSS) + 20 Calm Section-Wise MCQs",
-    "message": "Welcome to NyayaPath 2.0 — dedicated exclusively to Jharkhand Civil Judge (Jr. Div.). Watch Lesson 01 (BNSS), review the 4 visual maps, drill 20 section-wise MCQs calmly, and tap 'Confusing' on any rule you want simplified. Your S23, OnePlus Pad & Mac Mini M1 sync live to Kolkata!",
+    "updatedAt": "2026-12-17T03:43:05.589Z",
+    "focusDeck": "foundation_warmup",
+    "headline": "NyayaPath 3.0 Academy Live: All 20 Interactive Lessons & Gentle Foundation Staircase",
+    "message": "Start Safe From Zero: Open Lesson 01 in your Learn tab, read the 2-minute plain-English story, and watch the interactive video. Every single one of the 20 videos pauses gently after each section to check your understanding and pops up a simple clarification if anything feels tricky!",
     "doubtReplies": []
   },
   "lastSyncedFromStudent": "2026-12-16T03:50:47.158Z",

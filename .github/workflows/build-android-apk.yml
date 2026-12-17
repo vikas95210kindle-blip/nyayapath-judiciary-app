@@ -1,4 +1,4 @@
-name: Build NyayaPath Judiciary Standalone APK (v2)
+name: Build NyayaPath Judiciary Standalone APK (v3 Academy)
 
 on:
   workflow_dispatch:
@@ -63,11 +63,11 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../NyayaPath-Judiciary-v2.apk
-          ls -lh ../NyayaPath-Judiciary-v2.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../NyayaPath-Judiciary-v3.apk
+          ls -lh ../NyayaPath-Judiciary-v3.apk
 
       - name: Upload Standalone APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NyayaPath-Judiciary-v2-APK
-          path: NyayaPath-Judiciary-v2.apk
+          name: NyayaPath-Judiciary-v3-APK
+          path: NyayaPath-Judiciary-v3.apk

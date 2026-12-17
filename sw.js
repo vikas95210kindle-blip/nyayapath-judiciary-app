@@ -1,4 +1,4 @@
-const CACHE_NAME = "nyayapath-v2-apple";
+const CACHE_NAME = "nyayapath-v3-academy";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -8,11 +8,7 @@ const STATIC_ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./data/questions.js",
-  "./data/aids.js",
-  "./media/visuals/visual_01_cpc_jurisdiction_res_judicata.jpg",
-  "./media/visuals/visual_02_bnss_fir_remand_bail.jpg",
-  "./media/visuals/visual_03_bns_homicide_exceptions.jpg",
-  "./media/visuals/visual_04_bsa_confession_dying_digital.jpg"
+  "./data/aids.js"
 ];
 
 self.addEventListener("install", (event) => {

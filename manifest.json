@@ -1,7 +1,7 @@
 {
-  "name": "NyayaPath — Jharkhand Judiciary",
+  "name": "NyayaPath — Jharkhand Judiciary Academy",
   "short_name": "NyayaPath",
-  "description": "Dedicated Jharkhand Civil Judge (Junior Division) self-study studio: 500 section-wise public-domain MCQs, visual concept boards, narrated video masterclasses, timed JPSC mocks, and cross-device cloud sync.",
+  "description": "Zero-to-Judge Jharkhand Civil Judge (Jr. Div.) Academy: All 20 Foundation-to-Advanced Lessons, 20 Interactive Video Masterclasses with Mid-Video Clarification Quizzes, 20 Visual Boards, 600 Public-Domain MCQs, and Cross-City Cloud Sync.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

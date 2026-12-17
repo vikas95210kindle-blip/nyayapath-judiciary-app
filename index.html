@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0e0e10" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>NyayaPath — Jharkhand Judiciary</title>
+  <title>NyayaPath — Jharkhand Judiciary Academy</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
@@ -28,13 +28,14 @@
         </div>
         <div>
           <div class="brand-title">NyayaPath</div>
-          <div class="brand-sub">Jharkhand Civil Judge</div>
+          <div class="brand-sub">Jharkhand Judiciary</div>
         </div>
       </div>
 
       <nav class="side-nav" id="sideNav"></nav>
 
       <div class="sidebar-footer">
+        <button class="ghost-btn full" id="sideCalmBtn" type="button">Calm 4-4-4 Breather</button>
         <div class="sync-pill" id="sideSyncPill" title="Cloud Sync Status">
           <span class="dot" id="sideSyncDot"></span>
           <span id="sideSyncLabel">Local Mode</span>
@@ -42,7 +43,7 @@
         <div class="side-meta-row">
           <span id="sideStreak">0d streak</span>
           <span>·</span>
-          <span id="sideCount">0 / 400</span>
+          <span id="sideCount">0 / 20 lessons</span>
         </div>
         <button class="ghost-btn full" id="sideReaderBtn" type="button">
           <span>Aa</span> Reading &amp; Theme
@@ -64,11 +65,12 @@
           </div>
           <div>
             <div class="brand-title">NyayaPath</div>
-            <div class="brand-sub" id="mobileSub">Jharkhand Judiciary</div>
+            <div class="brand-sub" id="mobileSub">Start Calmly · Zero to Judge</div>
           </div>
         </div>
 
         <div class="header-actions">
+          <button class="icon-pill" id="topCalmBtn" type="button" title="Calm Breather" aria-label="Calm Breather">Calm</button>
           <button class="sync-chip" id="topSyncChip" type="button" title="Cloud Sync">
             <span class="dot" id="topSyncDot"></span>
             <span id="topSyncText">Sync</span>
@@ -84,10 +86,11 @@
       <footer class="desktop-hints" id="desktopHints">
         <span><kbd>1</kbd>–<kbd>4</kbd> Answer</span>
         <span><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
-        <span><kbd>E</kbd> 50-50 Hint</span>
-        <span><kbd>B</kbd> Bookmark</span>
+        <span><kbd>H</kbd> Gentle Clue</span>
+        <span><kbd>E</kbd> 50-50</span>
+        <span><kbd>B</kbd> Save</span>
         <span class="hint-sep">·</span>
-        <span>JPSC Prelims: Zero Negative Marking</span>
+        <span>Zero Negative Marking · Learn Safely at Your Own Pace</span>
       </footer>
     </div>
   </div>
@@ -128,8 +131,44 @@
         </div>
       </div>
       <div class="sheet-foot">
-        Designed for calm, eye-strain-free study on Samsung S23, OnePlus Pad &amp; Mac Mini M1.
+        Designed for serene, eye-strain-free learning on Samsung S23, OnePlus Pad &amp; Mac Mini M1.
       </div>
+    </div>
+  </div>
+
+  <!-- Calm Mind 4-4-4 Breathing Reset Modal -->
+  <div class="sheet-backdrop" id="calmBackdrop" hidden>
+    <div class="sheet calm-sheet" role="dialog" aria-modal="true" aria-label="Calm Mind Breather">
+      <div class="sheet-head">
+        <h3>60-Second Calm Reset</h3>
+        <button class="icon-close" id="closeCalmBtn" type="button" aria-label="Close">×</button>
+      </div>
+      <p class="small muted" style="margin:0 0 18px">
+        Whenever law feels heavy, pause for 3 gentle breaths. Remember: JPSC Prelims has ZERO negative marking, ZERO Quant, and you have a calm 2026–2028 runway.
+      </p>
+      <div class="breathe-stage">
+        <div class="breathe-orb" id="breatheOrb"></div>
+        <div class="breathe-cue" id="breatheCue">Breathe In · 4s</div>
+      </div>
+      <div class="mt-16" style="text-align:center">
+        <button type="button" class="btn primary" id="calmDoneBtn">I Feel Calmer — Back to Learning</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Video Quiz & Gentle Clarification Pop-Up Modal -->
+  <div class="sheet-backdrop" id="videoQuizBackdrop" hidden>
+    <div class="sheet vq-sheet" role="dialog" aria-modal="true" aria-label="Video Understanding Check">
+      <div class="sheet-head">
+        <div>
+          <div class="eyebrow" id="vqEyebrow" style="margin-bottom:2px">Interactive Video Check</div>
+          <h3 id="vqTitle">Quick Understanding Check</h3>
+        </div>
+        <button class="icon-close" id="vqSkipBtn" type="button" title="Resume video" aria-label="Close">×</button>
+      </div>
+      <p class="vq-question" id="vqQuestion"></p>
+      <div class="options-stack" id="vqOptions"></div>
+      <div id="vqFeedbackBox"></div>
     </div>
   </div>
 
@@ -138,7 +177,7 @@
     <div class="lightbox-bar">
       <div class="lightbox-title" id="lightboxTitle">Visual Map</div>
       <div class="lightbox-actions">
-        <button type="button" class="pill-btn subtle" id="lightboxPracticeBtn">Practice Act</button>
+        <button type="button" class="pill-btn subtle" id="lightboxPracticeBtn">Practice This Act</button>
         <button type="button" class="icon-close" id="closeLightboxBtn" aria-label="Close">×</button>
       </div>
     </div>
